@@ -1,0 +1,83 @@
+MASTER PROMPT V5 — DELTA FOOD MERCHANDISER MANAGEMENT SYSTEM
+
+Bangun aplikasi field-force merchandising dengan dua pengalaman pengguna yang berbeda:
+
+A. ADMIN / MANAGER — DESKTOP CONTROL TOWER
+- Melihat seluruh pelanggan/account, seluruh outlet, PIC account, seluruh SMD dan assignment outlet.
+- Dashboard KPI, live monitoring, productivity, route optimizer, team KPI, reports, master manpower, SKU, account/PIC.
+- Dapat melihat jam check-in, checkout, lama di outlet, lama perjalanan, idle time, visit/day, route efficiency dan rekomendasi produktivitas.
+- Dapat melihat route harian SMD dan rekomendasi urutan outlet 1–10.
+
+B. SMD — MOBILE-FIRST / FIELD APP
+- Setiap SMD login menggunakan akun sendiri.
+- SMD hanya melihat outlet yang assigned kepada dirinya.
+- Tidak boleh mencari/mengakses outlet milik SMD lain.
+- Home langsung menampilkan Today's Route, outlet berikutnya, progress visit dan tombol Check In.
+- Bottom navigation: Home, Route, Outlet, Visit, KPI.
+
+SIDEBAR / NAVIGATION:
+- Gunakan pola navigasi vertical compact yang modern/social-app-inspired: icon-first, active item berbentuk pill cream, sidebar melebar saat hover pada desktop, tetapi tetap compact pada mobile.
+- Jangan menggunakan logo/aset TikTok. Hanya gunakan konsep UX navigasinya.
+- Warna utama: Cream 60%, Navy #1C2B5A 30%, Blue/Gold sebagai accent.
+- Gunakan logo Delta Food Distribusi yang diberikan.
+
+MASTER OUTLET:
+outlet_id, outlet_name, account_id, account_name, PIC, address, latitude, longitude, area, priority, visit_frequency, assigned_smd_id, status.
+
+PERMISSION:
+- Admin/Manager: semua data.
+- SMD: hanya assigned_smd_id miliknya.
+- Satu outlet hanya memiliki satu owner SMD aktif.
+- Reassignment hanya Admin/Manager dan harus menyimpan assignment history.
+
+CHECK-IN / CHECKOUT:
+- GPS + timestamp + foto.
+- Minimum durasi kunjungan 15 menit.
+- Checkout disabled sebelum 15 menit.
+- Jika ditekan sebelum 15 menit, tampilkan alasan/notification dan timer countdown.
+- Override hanya Supervisor/Admin, wajib alasan, user, timestamp dan audit trail.
+
+VISIT WORKFLOW:
+Today's Route → Navigate → Check-in → Foto Before → Display Audit → Stock → Competitor → Promotion → PO → Issue → Action Plan → Foto After → Checkout → Next Outlet.
+
+PRODUCTIVITY:
+- Check-in pertama
+- Checkout terakhir
+- Total outlet visited
+- Avg duration outlet
+- Total travel time
+- Avg travel time
+- Idle time
+- Visit/day
+- On-time visit
+- Route efficiency
+- Productivity score
+- Display score
+- Stock availability
+- Issue resolution
+
+REKOMENDASI:
+- Travel >30 menit: review route.
+- Travel >45 menit: re-cluster outlet.
+- Visit <15 menit: exception.
+- Outlet 15–25 menit: review checklist.
+- Outlet 25–45 menit: healthy.
+- Outlet >60 menit: investigate waiting/issue.
+- Visit/day rendah: tambah outlet pada cluster terdekat.
+
+ROUTE OPTIMIZER:
+- Input start location + outlet 1–10 + coordinates + priority + planned time + service duration + opening hours.
+- Output sequence 1–10, ETA, travel time per leg, total travel, total visit, working time, late warning dan estimated completion.
+- Prototype: dummy coordinates + nearest neighbor/2-opt.
+- Production: Google Maps Routes API atau Mapbox Directions API dengan traffic/time windows.
+- Objective: minimize travel + late penalty + poor priority sequence.
+
+UI:
+- Enterprise FMCG control tower untuk Admin/Manager.
+- Mobile-first field app untuk SMD.
+- Cream/navy/blue/gold.
+- Cards rounded, clean typography, status badges, charts, map, route timeline.
+- Responsive.
+
+DATA:
+Gunakan dummy/script/localStorage terlebih dahulu. Tahap production: Supabase/Firebase, authentication, realtime database, storage, GPS, camera, Maps API, notifications dan audit trail.
