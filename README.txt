@@ -1,16 +1,26 @@
-DELTA FOOD MERCHANDISER MANAGEMENT SYSTEM V5
+# Delta Food Merchandiser V9 — Firebase Ready
 
-Prototype role-based:
-1. Admin / Manager — Control Tower desktop
-2. SMD — Mobile-first field workflow
+This build is the first live Firebase integration test.
 
-Cara menjalankan:
-- Extract ZIP
-- Buka index.html di Chrome/Edge/Safari
-- Gunakan switch Admin/Manager dan SMD di kanan atas untuk melihat pengalaman masing-masing role.
+Included:
+- Firebase Authentication email/password
+- Firestore Users profile lookup
+- Role + SMD assignment
+- Outlet filtering by smdId
+- SMD mobile-first dashboard
+- GPS check-in
+- Visit written to Firestore in real time
+- Visit history
+- Compact/expandable sidebar
+- Delta Food branding
 
-Catatan:
-- Data masih dummy/script.
-- Route optimizer masih simulasi.
-- GPS, camera, realtime database dan Maps API siap dijadikan tahap production.
-- SMD hanya melihat outlet yang ditampilkan pada My Outlet sebagai konsep assignment per manpower.
+Firebase project:
+delta-food-merchandiser
+
+Expected first test:
+Authentication user Andi -> Users/{UID} -> role=smd, smdId=SMD001 -> Outlets assigned to SMD001 -> OUT001 visible.
+
+Important:
+- firebase-config.js contains the browser Firebase config from the registered web app. This config is intended for client apps, but production security still depends on Firestore Security Rules.
+- Do not put a Firebase service-account private key in this website.
+- Firestore rules are provided in firestore.rules. Deploy/review them before production use.

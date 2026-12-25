@@ -1,0 +1,56 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function myProfile() {
+      return get(/databases/$(database)/documents/Users/$(request.auth.uid)).data;
+    }
+
+    function isAdmin() {
+      return signedIn() && myProfile().role == "admin";
+    }
+
+    function isManager() {
+      return signedIn() && (myProfile().role == "manager" || myProfile().role == "admin");
+    }
+
+    function isSmd() {
+      return signedIn() && myProfile().role == "smd";
+    }
+
+    match /Users/{uid} {
+      allow read: if signedIn() && (request.auth.uid == uid || isManager());
+      allow write: if isAdmin();
+    }
+
+    match /Outlets/{outletId} {
+      allow read: if isManager() ||
+        (isSmd() && resource.data.smdId == myProfile().smdId);
+      allow write: if isManager();
+    }
+
+    match /Visits/{visitId} {
+      allow read: if isManager() ||
+        (isSmd() && resource.data.smdId == myProfile().smdId);
+
+      allow create: if isSmd()
+        && request.resource.data.smdId == myProfile().smdId
+        && request.resource.data.createdBy == request.auth.uid;
+
+      allow update: if isManager() ||
+        (isSmd() && resource.data.smdId == myProfile().smdId
+          && request.resource.data.smdId == resource.data.smdId);
+
+      allow delete: if isManager();
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
