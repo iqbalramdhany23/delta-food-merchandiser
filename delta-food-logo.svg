@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 120">
+  <rect width="460" height="120" rx="18" fill="#fff"/>
+  <g transform="translate(18 12)">
+    <path d="M0 47 C42 8 93 0 135 22 C99 17 69 30 42 51 C25 64 13 69 0 69 Z" fill="#14a77b"/>
+    <path d="M10 59 C47 35 87 29 128 39 C91 40 63 49 35 69 C24 77 14 80 4 80 Z" fill="#0b2b52" opacity=".95"/>
+    <path d="M23 30 C42 16 72 11 96 17 C74 17 55 25 39 37 Z" fill="#2d8fca"/>
+    <text x="18" y="61" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="23" fill="#0b2b52">DELTA</text>
+    <text x="26" y="83" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="19" fill="#0b2b52">FOOD</text>
+    <text x="155" y="52" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="28" fill="#0b2b52">DELTA FOOD</text>
+    <text x="155" y="80" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="17" letter-spacing="2" fill="#2d8fca">DISTRIBUSI</text>
+  </g>
+</svg>
