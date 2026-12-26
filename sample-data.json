@@ -1,0 +1,26 @@
+{
+  "Users": [
+    {
+      "documentId": "AUTH_UID_HERE",
+      "email": "nama@deltafood.co.id",
+      "name": "SMD Test",
+      "role": "smd",
+      "smdId": "SMD001",
+      "status": "active",
+      "uid": "AUTH_UID_HERE"
+    }
+  ],
+  "Outlets": [
+    {
+      "documentId": "OUT001",
+      "outletId": "OUT001",
+      "name": "Indomaret Bekasi Test",
+      "address": "Bekasi",
+      "city": "Bekasi",
+      "latitude": -6.25,
+      "longitude": 107.0,
+      "smdId": "SMD001",
+      "status": "active"
+    }
+  ]
+}

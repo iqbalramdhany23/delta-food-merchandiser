@@ -1,5 +1,8 @@
-export const firebaseConfig = {
-  apiKey: "AIzaSyBAJh6h3zIcs1ejwtSclj2z1TWArKy77oM",
+// Delta Food Merchandiser V9 FINAL
+// Firebase Web App configuration for the browser.
+// Never place Firebase service-account private keys in this file.
+export const DFD_FIREBASE_CONFIG = {
+  apiKey: "AIzaSyBAJh6h3zIcS1ejwtSc1j2z1TWArKy77oM",
   authDomain: "delta-food-merchandiser.firebaseapp.com",
   projectId: "delta-food-merchandiser",
   storageBucket: "delta-food-merchandiser.firebasestorage.app",

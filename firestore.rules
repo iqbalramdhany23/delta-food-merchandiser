@@ -7,46 +7,88 @@ service cloud.firestore {
       return request.auth != null;
     }
 
-    function myProfile() {
-      return get(/databases/$(database)/documents/Users/$(request.auth.uid)).data;
+    function myUser() {
+      return get(/databases/$(database)/documents/Users/$(request.auth.uid));
     }
 
     function isAdmin() {
-      return signedIn() && myProfile().role == "admin";
+      return signedIn() && myUser().data.status == "active" && myUser().data.role == "admin";
     }
 
     function isManager() {
-      return signedIn() && (myProfile().role == "manager" || myProfile().role == "admin");
+      return signedIn() && myUser().data.status == "active" && myUser().data.role == "manager";
     }
 
     function isSmd() {
-      return signedIn() && myProfile().role == "smd";
+      return signedIn() && myUser().data.status == "active" && myUser().data.role == "smd";
     }
 
     match /Users/{uid} {
-      allow read: if signedIn() && (request.auth.uid == uid || isManager());
-      allow write: if isAdmin();
+      allow read: if isAdmin() || isManager() || (signedIn() && request.auth.uid == uid);
+      allow create: if isAdmin();
+      allow update: if isAdmin() || (signedIn() && request.auth.uid == uid
+        && request.resource.data.role == resource.data.role
+        && request.resource.data.smdId == resource.data.smdId);
+      allow delete: if isAdmin();
     }
 
     match /Outlets/{outletId} {
-      allow read: if isManager() ||
-        (isSmd() && resource.data.smdId == myProfile().smdId);
-      allow write: if isManager();
+      allow read: if isAdmin() || isManager()
+        || (isSmd() && resource.data.smdId == myUser().data.smdId);
+      allow create, update: if isAdmin() || isManager();
+      allow delete: if isAdmin();
     }
 
     match /Visits/{visitId} {
-      allow read: if isManager() ||
-        (isSmd() && resource.data.smdId == myProfile().smdId);
+      allow read: if isAdmin() || isManager()
+        || (isSmd() && resource.data.smdUid == request.auth.uid);
+      allow create: if isSmd() && request.resource.data.smdUid == request.auth.uid;
+      allow update: if isAdmin() || isManager()
+        || (isSmd() && resource.data.smdUid == request.auth.uid
+            && request.resource.data.smdUid == request.auth.uid);
+      allow delete: if isAdmin();
+    }
 
-      allow create: if isSmd()
-        && request.resource.data.smdId == myProfile().smdId
-        && request.resource.data.createdBy == request.auth.uid;
+    match /CheckoutRequests/{requestId} {
+      allow read: if isAdmin() || isManager()
+        || (isSmd() && resource.data.smdUid == request.auth.uid);
+      allow create: if isSmd() && request.resource.data.smdUid == request.auth.uid;
+      allow update: if isAdmin() || isManager()
+        || (isSmd() && resource.data.smdUid == request.auth.uid);
+      allow delete: if isAdmin();
+    }
 
-      allow update: if isManager() ||
-        (isSmd() && resource.data.smdId == myProfile().smdId
-          && request.resource.data.smdId == resource.data.smdId);
+    match /StockAudits/{id} {
+      allow read: if isAdmin() || isManager()
+        || (isSmd() && resource.data.smdUid == request.auth.uid);
+      allow create: if isSmd() && request.resource.data.smdUid == request.auth.uid;
+      allow update: if isAdmin() || isManager()
+        || (isSmd() && resource.data.smdUid == request.auth.uid);
+      allow delete: if isAdmin();
+    }
 
-      allow delete: if isManager();
+    match /Issues/{issueId} {
+      allow read: if isAdmin() || isManager()
+        || (isSmd() && resource.data.smdUid == request.auth.uid);
+      allow create: if signedIn() && request.resource.data.smdUid == request.auth.uid;
+      allow update: if isAdmin() || isManager()
+        || (isSmd() && resource.data.smdUid == request.auth.uid);
+      allow delete: if isAdmin();
+    }
+
+    match /Routes/{routeId} {
+      allow read: if isAdmin() || isManager()
+        || (isSmd() && resource.data.smdUid == request.auth.uid);
+      allow create, update: if isAdmin() || isManager()
+        || (isSmd() && request.resource.data.smdUid == request.auth.uid);
+      allow delete: if isAdmin();
+    }
+
+    match /KPI/{kpiId} {
+      allow read: if isAdmin() || isManager()
+        || (isSmd() && resource.data.smdUid == request.auth.uid);
+      allow create, update: if isAdmin() || isManager();
+      allow delete: if isAdmin();
     }
 
     match /{document=**} {

@@ -2,89 +2,81 @@
 <html lang="id">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#082a54">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0b1f3a">
+  <meta name="description" content="Delta Food Merchandiser V9 - Firebase Ready">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='44' fill='%230b1f3a'/%3E%3Cpath d='M30 24h25c19 0 30 11 30 26s-11 26-30 26H30z' fill='%23f5c84c'/%3E%3Cpath d='M42 35h13c9 0 15 5 15 15s-6 15-15 15H42z' fill='%23fffaf0'/%3E%3C/svg%3E">
   <title>Delta Food Merchandiser V9</title>
-  <link rel="icon" href="logo-delta-food-hd.jpg">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
   <div id="toast" class="toast"></div>
 
-  <section id="loginView" class="login-shell">
+  <section id="loginScreen" class="login-screen">
     <div class="login-card">
-      <div class="brand">
-        <img src="logo-delta-food-hd.jpg" alt="Delta Food Distribusi">
-        <div>
-          <div class="eyebrow">MERCHANDISER CONTROL</div>
-          <h1>Delta Food</h1>
-          <p>Field Execution System • V9 Firebase</p>
-        </div>
-      </div>
-
-      <div class="login-copy">
-        <h2>Selamat datang</h2>
-        <p>Masuk untuk mengakses outlet, kunjungan, dan aktivitas merchandising Anda.</p>
-      </div>
-
+      <div class="brand-mark">DF</div>
+      <div class="eyebrow">DELTA FOOD</div>
+      <h1>Merchandiser</h1>
+      <p class="muted">V9 • Firebase Realtime Operations</p>
       <form id="loginForm">
-        <label>Email</label>
-        <input id="emailInput" type="email" autocomplete="username" placeholder="contoh@deltafood.local" required>
-        <label>Password</label>
-        <input id="passwordInput" type="password" autocomplete="current-password" placeholder="Masukkan password" required>
-        <button id="loginBtn" class="primary-btn" type="submit">Masuk ke aplikasi</button>
+        <label>Email
+          <input id="emailInput" type="email" autocomplete="username" placeholder="nama@deltafood.co.id" required>
+        </label>
+        <label>Password
+          <input id="passwordInput" type="password" autocomplete="current-password" placeholder="••••••••" required>
+        </label>
+        <button class="btn btn-primary btn-lg" type="submit">Masuk ke Dashboard</button>
       </form>
-
-      <div class="connection-pill"><span class="dot"></span> Firebase connected</div>
-      <p class="small-note">Password tetap mengikuti password Firebase dan bersifat case-sensitive.</p>
+      <div id="loginError" class="error-box hidden"></div>
+      <div class="login-note">
+        <strong>Firebase Connected</strong>
+        <span id="firebaseState">memeriksa koneksi…</span>
+      </div>
     </div>
   </section>
 
-  <section id="appView" class="app-shell hidden">
-    <aside class="sidebar" id="sidebar">
-      <div class="side-brand">
-        <img src="logo-delta-food-hd.jpg" alt="">
-        <div class="side-brand-text">
-          <strong>Delta Food</strong>
-          <span>Merchandiser</span>
+  <div id="appShell" class="app-shell hidden">
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-top">
+        <div class="df-logo"><span>DF</span><b>Delta Food</b></div>
+        <button id="collapseBtn" class="icon-btn" title="Perkecil menu">‹</button>
+      </div>
+      <div class="profile-mini">
+        <div id="avatar" class="avatar">DF</div>
+        <div class="profile-copy">
+          <strong id="sideName">User</strong>
+          <span id="sideRole">—</span>
         </div>
       </div>
-
-      <nav>
-        <button class="nav-item active" data-page="home"><span>⌂</span><b>My Day</b></button>
-        <button class="nav-item" data-page="outlets"><span>▦</span><b>My Outlet</b></button>
-        <button class="nav-item" data-page="visits"><span>◷</span><b>Visit History</b></button>
-        <button class="nav-item" data-page="profile"><span>●</span><b>Profile</b></button>
-      </nav>
-
-      <div class="side-bottom">
-        <div class="user-mini">
-          <div class="avatar" id="avatar">A</div>
-          <div class="side-brand-text">
-            <strong id="sideName">-</strong>
-            <span id="sideRole">-</span>
-          </div>
-        </div>
-        <button id="logoutBtn" class="logout-btn">↪ <b>Keluar</b></button>
+      <nav id="navMenu"></nav>
+      <div class="sidebar-bottom">
+        <button id="logoutBtn" class="nav-item logout"><span class="nav-icon">↪</span><span>Keluar</span></button>
       </div>
     </aside>
 
     <main class="main">
       <header class="topbar">
+        <button id="mobileMenuBtn" class="icon-btn mobile-only">☰</button>
         <div>
-          <div class="eyebrow">FIELD EXECUTION</div>
-          <h2 id="pageTitle">My Day</h2>
+          <div class="breadcrumb">Delta Food / <span id="pageSection">Control Tower</span></div>
+          <h2 id="pageTitle">Control Tower</h2>
         </div>
-        <div class="top-user">
-          <span id="liveClock">--:--</span>
-          <div class="avatar" id="topAvatar">A</div>
+        <div class="top-actions">
+          <div class="live-pill"><i></i> LIVE</div>
+          <div class="user-chip"><span id="topName">User</span><small id="topRole">—</small></div>
         </div>
       </header>
 
-      <div id="content" class="content"></div>
+      <section id="page" class="content"></section>
     </main>
-  </section>
+  </div>
 
-  <script type="module" src="app.js"></script>
+  <div id="modalRoot"></div>
+
+  <script type="module" src="./app.js"></script>
 </body>
 </html>

@@ -1,0 +1,9 @@
+{
+  "name": "Delta Food Merchandiser V9",
+  "short_name": "DF Merchandiser",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#fffaf0",
+  "theme_color": "#0b1f3a",
+  "icons": []
+}
