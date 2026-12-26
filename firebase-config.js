@@ -1,4 +1,4 @@
-export const firebaseConfig = {
+window.DFD_FIREBASE_CONFIG = {
   apiKey: "AIzaSyBAJh6h3zIcs1ejwtSclj2z1TWArKy77oM",
   authDomain: "delta-food-merchandiser.firebaseapp.com",
   projectId: "delta-food-merchandiser",
