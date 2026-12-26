@@ -107,3 +107,9 @@ Frontend tidak membutuhkan Node/npm. Bisa langsung dibuka via GitHub Pages/Fireb
 11. TEST CEPAT
    Login dengan akun Authentication yang sudah ada.
    Jika muncul "Profil Firebase belum dibuat", buat Users/{UID} menggunakan UID yang tampil di Authentication.
+
+V9.1 PASSWORD RESET
+- Login screen now has "Lupa password?".
+- The app uses Firebase Authentication sendPasswordResetEmail.
+- If the email does not arrive, check Spam/Junk/Promotions and Firebase Authentication > Templates > Password reset.
+- Also confirm Authentication > Sign-in method > Email/Password is enabled.

@@ -1,5 +1,5 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, sendPasswordResetEmail, signOut } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 import {
   getFirestore, collection, doc, getDoc, getDocs, addDoc, setDoc, updateDoc,
   query, where, orderBy, limit, onSnapshot, serverTimestamp, Timestamp
@@ -365,6 +365,41 @@ async function completeCheckout(approved){
 }
 
 window.closeModal=closeModal;
+
+function openForgotPasswordModal(){
+  const currentEmail = $("#emailInput")?.value.trim().toLowerCase() || "";
+  openModal(`<div class="modal-head"><div><h3>Lupa Password</h3><div class="muted">Kami akan mengirim link reset password ke email akun Firebase Anda.</div></div><button class="close" onclick="closeModal()">×</button></div>
+    <div class="section-note" style="margin-top:14px">Masukkan email yang terdaftar di Authentication. Setelah dikirim, cek Inbox, Spam/Junk, Promotions, dan tab lainnya.</div>
+    <label>Email akun <input id="resetEmail" type="email" autocomplete="email" placeholder="nama@deltafood.co.id" value="${escapeHtml(currentEmail)}" required></label>
+    <div id="resetStatus" class="error-box hidden"></div>
+    <div class="modal-actions"><button class="btn btn-soft" onclick="closeModal()">Batal</button><button class="btn btn-primary" id="sendResetBtn">Kirim Link Reset</button></div>`);
+  $("#sendResetBtn").onclick=async()=>{
+    const email=$("#resetEmail").value.trim().toLowerCase();
+    const status=$("#resetStatus");
+    if(!email){status.textContent="Email wajib diisi.";status.classList.remove("hidden");return}
+    const btn=$("#sendResetBtn");btn.disabled=true;btn.textContent="Mengirim…";status.classList.add("hidden");
+    try{
+      auth.languageCode="id";
+      await sendPasswordResetEmail(auth,email);
+      status.className="success-box";
+      status.textContent="Link reset sudah dikirim. Silakan cek Inbox, Spam/Junk, Promotions, dan tab lainnya.";
+      status.classList.remove("hidden");
+      btn.textContent="Terkirim ✓";
+      toast("Link reset password sudah dikirim.");
+    }catch(err){
+      const messages={
+        "auth/user-not-found":"Email tersebut belum terdaftar di Firebase Authentication.",
+        "auth/invalid-email":"Format email tidak valid.",
+        "auth/too-many-requests":"Terlalu banyak permintaan. Tunggu beberapa menit lalu coba lagi.",
+        "auth/network-request-failed":"Koneksi internet bermasalah. Coba lagi.",
+        "auth/operation-not-allowed":"Login Email/Password belum diaktifkan di Firebase Authentication."
+      };
+      status.className="error-box";status.textContent=messages[err.code]||err.message;status.classList.remove("hidden");
+      btn.disabled=false;btn.textContent="Kirim Link Reset";
+    }
+  };
+}
+window.openForgotPasswordModal=openForgotPasswordModal;
 
 $("#loginForm").onsubmit=async e=>{
   e.preventDefault();setError("");
