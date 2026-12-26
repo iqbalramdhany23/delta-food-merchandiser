@@ -161,3 +161,6 @@ GitHub repository:
 Jika browser masih membaca versi lama:
 Chrome → Settings → Privacy → Clear browsing data / atau gunakan Incognito untuk pengujian.
 
+
+
+V9.1 FIX-2: logo PT Delta Food Distribusi dipertahankan sebagai asset SVG lokal dan cache-busting CSS ditambahkan. Tombol Lupa Password diperbaiki styling-nya.
